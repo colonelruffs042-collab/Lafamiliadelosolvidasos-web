@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Üye Paneli</title>
+<style>
+body { font-family:Arial, Helvetica, sans-serif; background-color:#111; color:white; padding:50px; text-align:center; }
+h1 { color:#ffcc00; font-size:40px; }
+table { width:90%; margin:20px auto; border-collapse:collapse; background:#222; border-radius:10px; overflow:hidden; }
+th,td{padding:15px;border-bottom:1px solid #444;}
+th{background:#111;} td{text-align:center;}
+button{padding:10px 30px; margin:10px; border:none; border-radius:5px; background:#ff0000; color:white; cursor:pointer;}
+button:hover{background:darkred;}
+</style>
+</head>
+<body>
+
+<h1>Üye Paneli</h1>
+<table>
+<thead><tr><th>Ad Soyad</th><th>Kullanıcı Adı</th><th>Rütbe</th></tr></thead>
+<tbody id="uyeTabloUye"></tbody>
+</table>
+
+<button id="mesajBtn">Mesajlaşma</button>
+<button id="anaBtn">Ana Sayfa</button>
+
+<script>
+let uyeler = JSON.parse(localStorage.getItem("uyeler")) || [];
+const girisYapan = localStorage.getItem("girisYapanKullanici");
+
+function tabloGuncelle(){
+    const tablo = document.getElementById("uyeTabloUye");
+    tablo.innerHTML="";
+    uyeler.forEach(u=>{
+        tablo.innerHTML += `<tr>
+            <td>${u.ad} ${u.soyad}</td>
+            <td>${u.kullaniciAdi}</td>
+            <td>${u.rutbe}</td>
+        </tr>`;
+    });
+}
+tabloGuncelle();
+
+document.getElementById("mesajBtn").onclick = function(){
+    localStorage.setItem("oncekiPanel","uye");
+    location.href='./mesaj.html';
+};
+
+document.getElementById("anaBtn").addEventListener("click", function(){
+    location.href='./index.html';
+});
+</script>
+
+</body>
+</html>

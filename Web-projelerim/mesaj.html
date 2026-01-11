@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mesajlaşma</title>
+<style>
+body { font-family:Arial, Helvetica, sans-serif; background-color:#111; color:white; text-align:center; padding:20px;}
+textarea { width:80%; height:50px; margin:10px; padding:10px; border-radius:5px; border:none; resize:none;}
+button { padding:10px 30px; margin:5px; border:none; border-radius:5px; background:#ff0000; color:white; cursor:pointer;}
+button:hover { background:darkred; }
+#mesajlar { width:80%; max-height:300px; overflow-y:auto; background:#222; margin:20px auto; padding:10px; border-radius:5px; text-align:left;}
+.mesaj { margin-bottom:10px; padding:5px; border-bottom:1px solid #444;}
+.mesaj strong { color:#ffcc00; }
+</style>
+</head>
+<body>
+
+<h1>Mesajlaşma</h1>
+<div id="mesajlar"></div>
+<textarea id="yeniMesaj" placeholder="Mesajınızı yazın..."></textarea><br>
+<button id="gonderBtn">Gönder</button>
+<button id="geriBtn">Geri</button>
+
+<script>
+// Giriş yapan kullanıcıyı al
+const kullanici = localStorage.getItem("girisYapanKullanici");
+if(!kullanici){
+    alert("Önce giriş yapmalısınız!");
+    location.href="./index.html";
+}
+
+// Mesajlar localStorage
+let tumMesajlar = JSON.parse(localStorage.getItem("tumMesajlar")) || [];
+
+// Mesajları ekrana yaz
+function gosterMesajlar(){
+    const div = document.getElementById("mesajlar");
+    div.innerHTML = "";
+    tumMesajlar.forEach(m => {
+        const p = document.createElement("div");
+        p.classList.add("mesaj");
+        p.innerHTML = `<strong>${m.gonderen}:</strong> ${m.metin}`;
+        div.appendChild(p);
+    });
+    div.scrollTop = div.scrollHeight; // en alta kaydır
+}
+gosterMesajlar();
+
+// Gönder butonu
+document.getElementById("gonderBtn").addEventListener("click", function(){
+    const metin = document.getElementById("yeniMesaj").value.trim();
+    if(!metin) return;
+    tumMesajlar.push({gonderen:kullanici, metin});
+    localStorage.setItem("tumMesajlar", JSON.stringify(tumMesajlar));
+    document.getElementById("yeniMesaj").value = "";
+    gosterMesajlar();
+});
+
+// Geri butonu
+document.getElementById("geriBtn").addEventListener("click", function(){
+    // Kullanıcının rütbesine göre önceki panel
+    const uyeler = JSON.parse(localStorage.getItem("uyeler")) || [];
+    const u = uyeler.find(u => u.kullaniciAdi === kullanici);
+    if(u && u.rutbe === "Yönetici"){
+        location.href="./yonetici.html";
+    } else {
+        location.href="./uye.html";
+    }
+});
+</script>
+
+</body>
+</html>
